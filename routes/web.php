@@ -108,6 +108,18 @@ Route::middleware(['auth', 'role:petugas'])
         Route::get('/antrian', [PetugasAntrianController::class, 'index'])
             ->name('antrian.index');
 
+        Route::patch('/antrian/{antrian}/panggil', [PetugasAntrianController::class, 'panggil'])
+                    ->name('antrian.panggil');
+
+        Route::patch('/antrian/{antrian}/mulai-layanan', [PetugasAntrianController::class, 'mulaiLayanan'])
+            ->name('antrian.mulai');
+
+        Route::patch('/antrian/{antrian}/selesai', [PetugasAntrianController::class, 'selesai'])
+            ->name('antrian.selesai');
+
+        Route::patch('/antrian/{antrian}/lewati', [PetugasAntrianController::class, 'lewati'])
+            ->name('antrian.lewati');
+
     });
 
 // Dashboard pasien
