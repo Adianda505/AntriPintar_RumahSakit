@@ -13,7 +13,41 @@ return new class extends Migration
     {
         Schema::create('antrians', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('user_id')
+                ->constrained('users')
+                ->restrictOnDelete();
+
+            $table->foreignId('poli_id')
+                ->constrained('polis')
+                ->restrictOnDelete();
+
+            $table->date('tanggal_antrean');
+            $table->unsignedInteger('nomor_antrean');
+
+            $table->string('status')->default('menunggu');
+
+            $table->timestamp('waktu_dipanggil')->nullable();
+            $table->timestamp('waktu_selesai')->nullable();
+
             $table->timestamps();
+
+            $table->unique([
+                'poli_id',
+                'tanggal_antrean',
+                'nomor_antrean',
+            ]);
+
+            $table->index([
+                'poli_id',
+                'tanggal_antrean',
+                'status',
+            ]);
+
+            $table->index([
+                'user_id',
+                'tanggal_antrean',
+            ]);
         });
     }
 

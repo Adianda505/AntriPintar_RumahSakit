@@ -13,7 +13,17 @@ return new class extends Migration
     {
         Schema::create('counter_antrians', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('poli_id')
+                ->constrained('polis')
+                ->restrictOnDelete();
+
+            $table->date('tanggal');
+            $table->unsignedInteger('nomor_terakhir')->default(0);
+
             $table->timestamps();
+
+            $table->unique(['poli_id', 'tanggal']);
         });
     }
 
