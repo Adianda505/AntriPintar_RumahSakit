@@ -1,15 +1,14 @@
-
 @extends('layouts.admin')
 
 @section('title', 'Data Antrean')
 @section('content')
 
 <div class="mb-6">
-    <h1 class="text-2xl font-bold text-gray-800">
+    <h1 class="text-2xl font-bold tracking-tight text-slate-900">
         Data Antrean
     </h1>
 
-    <p class="mt-1 text-sm text-gray-500">
+    <p class="mt-1 text-sm text-slate-500">
         Pantau seluruh antrean pasien dari semua Poli.
     </p>
 </div>
@@ -17,44 +16,44 @@
 <!-- Statistik -->
 <div class="grid grid-cols-1 gap-4 mb-6 sm:grid-cols-2 xl:grid-cols-3">
 
-    <div class="p-5 bg-white border border-gray-200 rounded-xl">
-        <p class="text-sm text-gray-500">Total Antrean</p>
-        <h2 class="mt-2 text-3xl font-bold text-gray-800">
+    <div class="sq-card p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Antrean</p>
+        <h2 class="mt-2.5 text-3xl font-bold text-slate-900 tabular-nums">
             {{ $totalAntrean }}
         </h2>
     </div>
 
-    <div class="p-5 bg-white border border-gray-200 rounded-xl">
-        <p class="text-sm text-gray-500">Menunggu</p>
-        <h2 class="mt-2 text-3xl font-bold text-yellow-600">
+    <div class="sq-card p-5 border-l-4 border-l-amber-500">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Menunggu</p>
+        <h2 class="mt-2.5 text-3xl font-bold text-amber-700 tabular-nums">
             {{ $antreanMenunggu }}
         </h2>
     </div>
 
-    <div class="p-5 bg-white border border-gray-200 rounded-xl">
-        <p class="text-sm text-gray-500">Dipanggil</p>
-        <h2 class="mt-2 text-3xl font-bold text-blue-600">
+    <div class="sq-card p-5 border-l-4 border-l-teal-600">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Dipanggil</p>
+        <h2 class="mt-2.5 text-3xl font-bold text-teal-700 tabular-nums">
             {{ $antreanDipanggil }}
         </h2>
     </div>
 
-    <div class="p-5 bg-white border border-gray-200 rounded-xl">
-        <p class="text-sm text-gray-500">Sedang Dilayani</p>
-        <h2 class="mt-2 text-3xl font-bold text-purple-600">
+    <div class="sq-card p-5 border-l-4 border-l-indigo-500">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Sedang Dilayani</p>
+        <h2 class="mt-2.5 text-3xl font-bold text-indigo-700 tabular-nums">
             {{ $antreanDilayani }}
         </h2>
     </div>
 
-    <div class="p-5 bg-white border border-gray-200 rounded-xl">
-        <p class="text-sm text-gray-500">Selesai</p>
-        <h2 class="mt-2 text-3xl font-bold text-green-600">
+    <div class="sq-card p-5 border-l-4 border-l-emerald-600">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Selesai</p>
+        <h2 class="mt-2.5 text-3xl font-bold text-emerald-700 tabular-nums">
             {{ $antreanSelesai }}
         </h2>
     </div>
 
-    <div class="p-5 bg-white border border-gray-200 rounded-xl">
-        <p class="text-sm text-gray-500">Dilewati</p>
-        <h2 class="mt-2 text-3xl font-bold text-red-600">
+    <div class="sq-card p-5 border-l-4 border-l-rose-500">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Dilewati</p>
+        <h2 class="mt-2.5 text-3xl font-bold text-rose-700 tabular-nums">
             {{ $antreanDilewati }}
         </h2>
     </div>
@@ -62,9 +61,9 @@
 </div>
 
 <!-- Filter -->
-<div class="p-5 mb-6 bg-white border border-gray-200 rounded-xl">
+<div class="sq-card p-5 mb-6">
 
-    <h3 class="mb-4 font-semibold text-gray-800">
+    <h3 class="mb-4 text-sm font-bold text-slate-900">
         Filter Data Antrean
     </h3>
 
@@ -74,7 +73,7 @@
 
         <!-- Pencarian -->
         <div>
-            <label class="block mb-2 text-sm font-medium text-gray-700">
+            <label class="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Cari Pasien
             </label>
 
@@ -83,12 +82,12 @@
                 name="search"
                 value="{{ request('search') }}"
                 placeholder="Nama atau email pasien"
-                class="w-full text-sm border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                class="sq-input">
         </div>
 
         <!-- Tanggal -->
         <div>
-            <label class="block mb-2 text-sm font-medium text-gray-700">
+            <label class="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Tanggal Antrean
             </label>
 
@@ -96,18 +95,18 @@
                 type="date"
                 name="tanggal"
                 value="{{ request('tanggal') }}"
-                class="w-full text-sm border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                class="sq-input">
         </div>
 
         <!-- Poli -->
         <div>
-            <label class="block mb-2 text-sm font-medium text-gray-700">
+            <label class="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Poli
             </label>
 
             <select
                 name="poli_id"
-                class="w-full text-sm border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                class="sq-input">
 
                 <option value="">Semua Poli</option>
 
@@ -124,13 +123,13 @@
 
         <!-- Status -->
         <div>
-            <label class="block mb-2 text-sm font-medium text-gray-700">
+            <label class="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Status Antrean
             </label>
 
             <select
                 name="status"
-                class="w-full text-sm border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                class="sq-input">
 
                 <option value="">Semua Status</option>
 
@@ -157,15 +156,15 @@
             </select>
         </div>
 
-        <div class="flex flex-wrap gap-2 md:col-span-2 xl:col-span-4">
+        <div class="flex flex-wrap gap-2 md:col-span-2 xl:col-span-4 pt-1">
 
             <button type="submit"
-                class="px-5 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800">
+                class="sq-btn-primary">
                 Terapkan Filter
             </button>
 
             <a href="{{ route('admin.antrian.index') }}"
-                class="px-5 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200">
+                class="sq-btn-secondary">
                 Reset
             </a>
 
@@ -175,14 +174,14 @@
 </div>
 
 <!-- Tabel Antrean -->
-<div class="overflow-hidden bg-white border border-gray-200 rounded-xl">
+<div class="sq-card overflow-hidden">
 
-    <div class="p-5 border-b border-gray-200">
-        <h3 class="font-semibold text-gray-800">
+    <div class="p-5 border-b border-stone-200/80">
+        <h3 class="text-base font-bold text-slate-900">
             Seluruh Data Antrean
         </h3>
 
-        <p class="mt-1 text-sm text-gray-500">
+        <p class="mt-0.5 text-xs text-slate-500">
             Menampilkan {{ $antrians->firstItem() ?? 0 }}
             - {{ $antrians->lastItem() ?? 0 }}
             dari {{ $antrians->total() }} data.
@@ -191,70 +190,70 @@
 
     <div class="overflow-x-auto">
 
-        <table class="w-full text-sm text-left text-gray-600">
+        <table class="w-full text-sm text-left text-slate-600">
 
-            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+            <thead class="sq-table-head">
                 <tr>
-                    <th class="px-6 py-3">No.</th>
-                    <th class="px-6 py-3">Nomor Antrean</th>
-                    <th class="px-6 py-3">Nama Pasien</th>
-                    <th class="px-6 py-3">Poli</th>
-                    <th class="px-6 py-3">Tanggal</th>
-                    <th class="px-6 py-3">Status</th>
-                    <th class="px-6 py-3">Waktu Dipanggil</th>
+                    <th class="px-6 py-3.5">No.</th>
+                    <th class="px-6 py-3.5">Nomor Antrean</th>
+                    <th class="px-6 py-3.5">Nama Pasien</th>
+                    <th class="px-6 py-3.5">Poli</th>
+                    <th class="px-6 py-3.5">Tanggal</th>
+                    <th class="px-6 py-3.5">Status</th>
+                    <th class="px-6 py-3.5">Waktu Dipanggil</th>
                 </tr>
             </thead>
 
-            <tbody>
+            <tbody class="divide-y divide-stone-100">
 
                 @forelse($antrians as $index => $antrian)
 
                     @php
                         $warnaStatus = [
-                            'menunggu' => 'bg-yellow-100 text-yellow-800',
-                            'dipanggil' => 'bg-blue-100 text-blue-800',
-                            'dilayani' => 'bg-purple-100 text-purple-800',
-                            'selesai' => 'bg-green-100 text-green-800',
-                            'dilewati' => 'bg-red-100 text-red-800',
+                            'menunggu' => 'bg-amber-50 text-amber-800 ring-amber-600/20',
+                            'dipanggil' => 'bg-teal-50 text-teal-800 ring-teal-600/20',
+                            'dilayani' => 'bg-indigo-50 text-indigo-800 ring-indigo-600/20',
+                            'selesai' => 'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
+                            'dilewati' => 'bg-rose-50 text-rose-800 ring-rose-600/20',
                         ];
                     @endphp
 
-                    <tr class="border-b hover:bg-gray-50">
+                    <tr class="bg-white hover:bg-stone-50/70 transition-colors">
 
-                        <td class="px-6 py-4">
+                        <td class="px-6 py-4 text-slate-500 tabular-nums">
                             {{ $antrians->firstItem() + $index }}
                         </td>
 
-                        <td class="px-6 py-4 font-bold text-blue-700">
+                        <td class="px-6 py-4 font-mono font-bold text-teal-700 tabular-nums">
                             {{ $antrian->nomor_antrean }}
                         </td>
 
                         <td class="px-6 py-4">
-                            <div class="font-medium text-gray-900">
+                            <div class="font-semibold text-slate-900">
                                 {{ $antrian->user->name ?? 'Pasien tidak ditemukan' }}
                             </div>
 
-                            <div class="text-xs text-gray-500">
+                            <div class="text-xs text-slate-400">
                                 {{ $antrian->user->email ?? '-' }}
                             </div>
                         </td>
 
-                        <td class="px-6 py-4">
+                        <td class="px-6 py-4 text-slate-600">
                             {{ $antrian->poli->nama_poli ?? '-' }}
                         </td>
 
-                        <td class="px-6 py-4 whitespace-nowrap">
+                        <td class="px-6 py-4 whitespace-nowrap text-slate-500 tabular-nums">
                             {{ \Carbon\Carbon::parse($antrian->tanggal_antrean)->format('d-m-Y') }}
                         </td>
 
                         <td class="px-6 py-4 whitespace-nowrap">
-                            <span class="px-3 py-1 text-xs font-medium rounded-full
-                                {{ $warnaStatus[$antrian->status] ?? 'bg-gray-100 text-gray-700' }}">
+                            <span class="inline-flex items-center px-2.5 py-0.5 text-xs font-medium rounded-full ring-1 ring-inset
+                                {{ $warnaStatus[$antrian->status] ?? 'bg-stone-100 text-slate-700 ring-stone-300' }}">
                                 {{ ucfirst($antrian->status) }}
                             </span>
                         </td>
 
-                        <td class="px-6 py-4 whitespace-nowrap">
+                        <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-slate-500 tabular-nums">
                             {{ $antrian->waktu_dipanggil
                                 ? \Carbon\Carbon::parse($antrian->waktu_dipanggil)->format('H:i')
                                 : '-' }}
@@ -265,7 +264,7 @@
                 @empty
 
                     <tr>
-                        <td colspan="7" class="px-6 py-10 text-center text-gray-500">
+                        <td colspan="7" class="px-6 py-10 text-center text-sm text-slate-400">
                             Belum ada data antrean yang ditemukan.
                         </td>
                     </tr>
@@ -279,7 +278,7 @@
     </div>
 
     <!-- Pagination -->
-    <div class="p-5">
+    <div class="p-4 border-t border-stone-100">
         {{ $antrians->links() }}
     </div>
 

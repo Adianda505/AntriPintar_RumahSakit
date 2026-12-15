@@ -1,90 +1,92 @@
 @extends('layouts.pasien')
 
 @section('content')
-<div class="max-w-6xl mx-auto px-4 py-8">
+<div class="max-w-6xl mx-auto">
 
     <div class="mb-6">
-        <h1 class="text-2xl font-bold text-gray-900">
+        <h1 class="text-2xl font-bold tracking-tight text-slate-900">
             Riwayat Antrean
         </h1>
 
-        <p class="text-sm text-gray-500 mt-1">
+        <p class="text-sm text-slate-500 mt-1">
             Daftar seluruh antrean yang pernah Anda ambil.
         </p>
     </div>
 
-    <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-x-auto">
+    <div class="sq-card overflow-hidden">
 
-        <table class="w-full text-sm text-left text-gray-600">
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left text-slate-600">
 
-            <thead class="text-xs uppercase bg-gray-50 text-gray-700">
-                <tr>
-                    <th class="px-6 py-4">No.</th>
-                    <th class="px-6 py-4">Nomor Antrean</th>
-                    <th class="px-6 py-4">Poli</th>
-                    <th class="px-6 py-4">Tanggal</th>
-                    <th class="px-6 py-4">Status</th>
-                    <th class="px-6 py-4">Detail</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                @forelse($antrians as $index => $item)
-                    <tr class="border-b hover:bg-gray-50">
-
-                        <td class="px-6 py-4">
-                            {{ $antrians->firstItem() + $index }}
-                        </td>
-
-                        <td class="px-6 py-4 font-semibold text-blue-700">
-                            {{ $item->poli->kode_poli }}-{{ str_pad($item->nomor_antrean, 3, '0', STR_PAD_LEFT) }}
-                        </td>
-
-                        <td class="px-6 py-4">
-                            {{ $item->poli->nama_poli }}
-                        </td>
-
-                        <td class="px-6 py-4">
-                            {{ $item->tanggal_antrean->format('d-m-Y') }}
-                        </td>
-
-                        <td class="px-6 py-4">
-                            <span class="px-2.5 py-1 text-xs font-medium rounded-full
-                                @if($item->status === 'menunggu')
-                                    bg-yellow-100 text-yellow-800
-                                @elseif($item->status === 'dipanggil')
-                                    bg-blue-100 text-blue-800
-                                @elseif($item->status === 'dilayani')
-                                    bg-indigo-100 text-indigo-800
-                                @elseif($item->status === 'selesai')
-                                    bg-green-100 text-green-800
-                                @else
-                                    bg-gray-100 text-gray-700
-                                @endif">
-                                {{ ucfirst($item->status) }}
-                            </span>
-                        </td>
-
-                        <td class="px-6 py-4">
-                            <a href="{{ route('pasien.antrian.show', $item->id) }}"
-                               class="font-medium text-blue-700 hover:underline">
-                                Lihat
-                            </a>
-                        </td>
-
-                    </tr>
-                @empty
+                <thead class="sq-table-head">
                     <tr>
-                        <td colspan="6" class="px-6 py-8 text-center">
-                            Belum ada riwayat antrean.
-                        </td>
+                        <th class="px-6 py-3.5">No.</th>
+                        <th class="px-6 py-3.5">Nomor Antrean</th>
+                        <th class="px-6 py-3.5">Poli</th>
+                        <th class="px-6 py-3.5">Tanggal</th>
+                        <th class="px-6 py-3.5">Status</th>
+                        <th class="px-6 py-3.5">Detail</th>
                     </tr>
-                @endforelse
-            </tbody>
+                </thead>
 
-        </table>
+                <tbody class="divide-y divide-stone-100">
+                    @forelse($antrians as $index => $item)
+                        <tr class="bg-white hover:bg-stone-50/70 transition-colors">
 
-        <div class="p-4">
+                            <td class="px-6 py-4 text-slate-500 tabular-nums">
+                                {{ $antrians->firstItem() + $index }}
+                            </td>
+
+                            <td class="px-6 py-4 font-mono font-bold text-teal-700 tabular-nums">
+                                {{ $item->poli->kode_poli }}-{{ str_pad($item->nomor_antrean, 3, '0', STR_PAD_LEFT) }}
+                            </td>
+
+                            <td class="px-6 py-4 font-medium text-slate-900">
+                                {{ $item->poli->nama_poli }}
+                            </td>
+
+                            <td class="px-6 py-4 text-slate-500 tabular-nums">
+                                {{ $item->tanggal_antrean->format('d-m-Y') }}
+                            </td>
+
+                            <td class="px-6 py-4">
+                                <span class="inline-flex items-center px-2.5 py-0.5 text-xs font-medium rounded-full ring-1 ring-inset
+                                    @if($item->status === 'menunggu')
+                                        bg-amber-50 text-amber-800 ring-amber-600/20
+                                    @elseif($item->status === 'dipanggil')
+                                        bg-teal-50 text-teal-800 ring-teal-600/20
+                                    @elseif($item->status === 'dilayani')
+                                        bg-indigo-50 text-indigo-800 ring-indigo-600/20
+                                    @elseif($item->status === 'selesai')
+                                        bg-emerald-50 text-emerald-800 ring-emerald-600/20
+                                    @else
+                                        bg-stone-100 text-slate-700 ring-stone-300
+                                    @endif">
+                                    {{ ucfirst($item->status) }}
+                                </span>
+                            </td>
+
+                            <td class="px-6 py-4">
+                                <a href="{{ route('pasien.antrian.show', $item->id) }}"
+                                   class="font-semibold text-teal-700 hover:text-teal-800 hover:underline underline-offset-4">
+                                    Lihat
+                                </a>
+                            </td>
+
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="px-6 py-10 text-center text-sm text-slate-400">
+                                Belum ada riwayat antrean.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+
+            </table>
+        </div>
+
+        <div class="p-4 border-t border-stone-100">
             {{ $antrians->links() }}
         </div>
 

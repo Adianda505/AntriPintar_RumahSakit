@@ -5,10 +5,10 @@
 >
     <div class="flex flex-col gap-6">
         <div class="flex flex-col gap-1">
-            <h2 class="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
+            <h2 class="text-2xl font-bold text-slate-900 tracking-tight">
                 Masuk ke Akun
             </h2>
-            <p class="text-sm text-gray-600 dark:text-gray-400">
+            <p class="text-sm text-slate-500">
                 Masukkan email dan kata sandi Anda untuk melanjutkan.
             </p>
         </div>
@@ -21,10 +21,10 @@
 
             <!-- Email Address -->
             <div class="flex flex-col gap-1.5">
-                <x-input-label for="email" :value="__('Email')" />
+                <x-input-label for="email" :value="__('Email')" class="text-slate-700 font-medium" />
                 <x-text-input
                     id="email"
-                    class="block w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800 focus:border-teal-500 focus:ring-teal-500 dark:focus:border-teal-400 dark:focus:ring-teal-400"
+                    class="sq-input"
                     type="email"
                     name="email"
                     :value="old('email')"
@@ -39,10 +39,10 @@
             <!-- Password -->
             <div class="flex flex-col gap-1.5">
                 <div class="flex items-center justify-between gap-2">
-                    <x-input-label for="password" :value="__('Password')" />
+                    <x-input-label for="password" :value="__('Password')" class="text-slate-700 font-medium" />
                     @if (Route::has('password.request'))
                         <a
-                            class="text-xs font-medium text-teal-600 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300 underline-offset-4 hover:underline rounded focus:outline-none focus:ring-2 focus:ring-teal-500"
+                            class="text-xs font-medium text-teal-700 hover:text-teal-800 underline-offset-4 hover:underline rounded focus:outline-none focus:ring-2 focus:ring-teal-600"
                             href="{{ route('password.request') }}"
                         >
                             {{ __('Forgot your password?') }}
@@ -52,7 +52,7 @@
 
                 <x-text-input
                     id="password"
-                    class="block w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800 focus:border-teal-500 focus:ring-teal-500 dark:focus:border-teal-400 dark:focus:ring-teal-400"
+                    class="sq-input"
                     type="password"
                     name="password"
                     required
@@ -68,17 +68,17 @@
                     <input
                         id="remember_me"
                         type="checkbox"
-                        class="rounded border-gray-300 dark:border-gray-700 dark:bg-gray-800 text-teal-600 shadow-sm focus:ring-teal-500 dark:focus:ring-teal-400 dark:focus:ring-offset-gray-900"
+                        class="rounded border-stone-300 text-teal-700 shadow-sm focus:ring-teal-600"
                         name="remember"
                     >
-                    <span class="text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
+                    <span class="text-sm text-slate-600">{{ __('Remember me') }}</span>
                 </label>
             </div>
 
             <!-- Login Button -->
             <button
                 type="submit"
-                class="w-full inline-flex items-center justify-center px-4 py-2.5 bg-teal-600 hover:bg-teal-700 active:bg-teal-800 dark:bg-teal-500 dark:hover:bg-teal-400 border border-transparent rounded-lg font-semibold text-sm text-white dark:text-gray-950 tracking-wide focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition ease-in-out duration-150"
+                class="sq-btn-primary w-full py-2.5"
             >
                 {{ __('Log in') }}
             </button>
@@ -86,16 +86,16 @@
 
         @if (Route::has('register'))
             <div class="relative flex items-center">
-                <div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
-                <span class="px-3 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                <div class="flex-grow border-t border-stone-200"></div>
+                <span class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                     Belum punya akun?
                 </span>
-                <div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
+                <div class="flex-grow border-t border-stone-200"></div>
             </div>
 
             <a
                 href="{{ route('register') }}"
-                class="w-full inline-flex items-center justify-center px-4 py-2.5 bg-white dark:bg-gray-800 border border-teal-600 dark:border-teal-400 rounded-lg font-semibold text-sm text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/50 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition ease-in-out duration-150"
+                class="w-full inline-flex items-center justify-center px-4 py-2.5 bg-white border border-stone-300 rounded-lg font-semibold text-sm text-slate-700 hover:bg-stone-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600/20 transition ease-in-out duration-150"
             >
                 {{ __('Register') }}
             </a>
